@@ -19,13 +19,13 @@
 
     <script>
         function showMsg(n){
-            let text;
+            let text; //var text=でも
             if(n==1){
-                text=n+'人の場合は「カウンター席」へご案内します。'
+                text=n+'人の場合は「カウンター席」へご案内します。';
             }else if(n<=4){
-                text=n+'人の場合は「テーブル席」へご案内します。'
-            }else{
-                text=n+'人の場合は「個室」へご案内します。'
+                text=n+'人の場合は「テーブル席」へご案内します。';
+            }else{//それ以外
+                text=n+'人の場合は「個室」へご案内します。';
             }
             alert(text);
         }
