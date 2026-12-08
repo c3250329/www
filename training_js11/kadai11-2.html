@@ -28,16 +28,16 @@
 <script>
     
     function show(){
-        let anser=[];
+        let anser=[];//anserの解を保存する箱
         let count=0;
         let x=0;
-        while(x<100){
-            x++;
+        while(x<100){//100の間繰り返す
+            x++;//xを一つずつ増やす
             if(x*x*x-53*x*x+620*x-1036==0){
-                anser.push(x);
+                anser.push(x);//見つかった解を配列に追加
                 count++;
             }if(count==3){
-                break;
+                break;//解が３つになったら強制終了
             }
         }
         
