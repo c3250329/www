@@ -30,10 +30,10 @@
     function show(){
         let anser=[];//anserの解を保存する箱
         let count=0;
-        let x=0;
-        while(x<100){//100の間繰り返す
-            x++;//xを一つずつ増やす
-            if(x*x*x-53*x*x+620*x-1036==0){
+        let x=0;//初期値
+        while(x<100){//100の間繰り返す（条件）
+            x++;//xを一つずつ増やす（条件の更新）
+            if(x*x*x-53*x*x+620*x-1036==0){//繰り返したい条件
                 anser.push(x);//見つかった解を配列に追加
                 count++;
             }if(count==3){
