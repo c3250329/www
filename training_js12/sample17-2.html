@@ -22,8 +22,8 @@
     <script>
         function show(){
             let text='';
-            for(let i=2;i<=100;i++){
-                let flag = check(i);
+            for(let i=2;i<=100;i++){ 
+                let flag = check(i); //素数かどうか判定している  iは引数（関数に渡す値）
                 if(flag){
                     text=text+i+'、'
                 }
@@ -33,13 +33,13 @@
         }
 
         //素数であるかをチェックする関数
-        function check(num){
-            for(let j=2;j<=num-1;j++){
+        function check(num){    //numで渡された数字を受け取る
+            for(let j=2;j<=num-1;j++){   //「調べる数字より1小さい数(自分自身の数では割り切れてしまう)」まで繰り返します。
                 if(num%j==0){
-                    return false;
+                    return false; //戻り値(関数が処理した結果を呼び出し元に返す値)
                 }
             }
-            return true;
+            return true; //戻り値
         }
     </script>
     
