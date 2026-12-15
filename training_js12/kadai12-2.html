@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>関数の戻り値</title>
+    <style>
+        #message{
+            width:500px;
+            padding:15px;
+            margin:25px 0px;
+            background-color: #FFCC99;
+        }
+    </style>
+</head>
+<body>
+    <h1>1~Nで割り切れる最小の数</h1>
+    <p>1からNまでのすべての整数で割り切れる最小の整数を求めます。</p>
+    <p>上限N（1～12の整数）</p><input type="number" id="max" value="10">
+    <button onclick="show()">結果を見る</button>
+    <div id="message">ここに結果が表示されます</div>
+
+    <script>
+        function show(){
+            let max=document.getElementById('max').value;
+           for(let i=1;i<=27720;i++){ //3番
+             let flag=check(i,num); //iの値がnumに入る
+             if(flag){
+                document.getElementById('message').innerHTML='1~'+max+'のすべてで割り切れる最小の数は'+i+'です';
+                break; //いったん止める
+             }
+           }
+           if(max==''||max<1||max>12||max%1!=0){ //4番
+            document.getElementById('message').innerHTML='1~12の整数を入力してください';
+            return;
+           }
+           
+        }
+        function check(num,max){
+            let count=0;
+            for(let j=1;j<=max;j++){
+                if(num%j==0){
+                    count++
+                }
+            }
+            if(count==max){
+                return true;
+            }
+            return false;
+        }
+        
+    </script>
+    
+</body>
+</html>
