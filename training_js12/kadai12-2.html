@@ -23,17 +23,18 @@
     <script>
         function show(){
             let max=document.getElementById('max').value;
+            if(max==''||max<1||max>12||max%1!=0){ //4番  max%1!=0は左辺等辺が等しくない
+            document.getElementById('message').innerHTML='1~12の整数を入力してください';
+            return;
+           }
            for(let i=1;i<=27720;i++){ //3番
-             let flag=check(i,num); //iの値がnumに入る
+             let flag=check(i,max); //iの値がnumに入る
              if(flag){
                 document.getElementById('message').innerHTML='1~'+max+'のすべてで割り切れる最小の数は'+i+'です';
                 break; //いったん止める
              }
            }
-           if(max==''||max<1||max>12||max%1!=0){ //4番
-            document.getElementById('message').innerHTML='1~12の整数を入力してください';
-            return;
-           }
+          
            
         }
         function check(num,max){
