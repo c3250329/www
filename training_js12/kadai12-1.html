@@ -26,10 +26,12 @@
             for(i=1;i<=10000;i++){
                 let flag=check(i);
                 if(flag){
-                    text='答えは'+i+'です'
+                    text='答えは'+i+'です';
+                    break;
                 }
             }
             document.getElementById('message').innerHTML=text;
+        }
 
             function check(num){
                 let count=0;
@@ -42,7 +44,7 @@
                     return true
                 }return false;
             }
-        }
+        
     </script>
     
 </body>
