@@ -59,6 +59,30 @@
 
     <script>
         let names=['フルーツワッフル','しろくまコースター','レモンソーダ'];
+        //商品の値段
+        let price=[600,400,300];
+        //割引かどうか
+        let discount=[true,false,true];
+        //注文数量
+        let counts=[0,0,0];
+        
+        //数量チェック
+        function check(num){
+            if(num==''||num<1||num>99||num%1!=0){
+                return false;
+            }return true;
+        }
+        //注文を追加
+        function add(){
+            let i=0;
+            document.getElementById('menu').selectedIndex;
+            let num = document.getElementById('quantity').value;
+            if(check(num)==false){
+                document.getElementById('orderMessage').innerHTML='数量は1～99の整数で入力してください';
+                return;
+            }
+        }
+
     </script>
 
 
