@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>しろくま喫茶</title>
+</head>
+<body>
+    <h1>しろくま喫茶の注文・お会計</h1>
+    <p>割引対象の商品が合計1,500円以上になると、お会計から200円引きになります。</p>
+    <section class="order_Box">
+        <h3>注文する</h3>
+        <label for="menu">商品</label>
+        <select name="menu" id="menu">
+            <option value="fruit-waffle" >フルーツワッフル（600円・割引対象）</option>
+            <option value="coaster" >しろくまコースター（400円・割引対象外）</option>
+            <option value="lemon-soda" >レモンソーダ（300円・割引対象）</option>
+        </select>
+        <label for="quantity">数量</label>
+        <input type="number" id="quantity" min="1" max="99" step="1" value="1">
+
+        <button onclick="add()" class="add">注文に追加</button>
+        <p id="orderMessage" class="order-message"></p>
+    </section>
+
+    <section class="list_Box">
+        <h3>注文一覧</h3>
+       <table>
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>単価</th>
+                <th>数量</th>
+                <th>小計</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody class="order_List">
+            
+        </tbody>
+       </table>
+    </section>
+
+    <section class="pay_Box">
+      <h3>お会計</h3>
+      <div class="money">
+        <p>割引対象小計</p>
+        <span id="discount_Total">0円</span>
+        <p>注文小計</p>
+        <span id="order_Subtotal">0円</span>
+        <p>値引き額</p>
+        <span id="discount">0円</span>
+      </div>
+      <div class="money_Total">
+        <p>支払額</p>
+        <span id="total">0円</span>
+      </div>
+    </section>
+
+    <script>
+        let names=['フルーツワッフル','しろくまコースター','レモンソーダ'];
+    </script>
+
+
+    
+</body>
+</html>
