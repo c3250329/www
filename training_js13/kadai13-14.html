@@ -199,7 +199,7 @@
             show();
         }
         //合計金額の計算
-        function calc(onlyDiscount){;
+        function calc(onlyDiscount){
             let sum=0;
             for(let i=0;i<names.length;i++){
               if(onlyDiscount==false|| discount[i]==true){
@@ -209,7 +209,7 @@
             return sum;
         }
         //値引額の計算
-        function calcDiscount(i){
+        function calcDiscount(){
             if(calc(true)>=1500){
                 return 200;
             }
@@ -241,7 +241,6 @@
             document.querySelector('.order_List').innerHTML=text;
             //割引対象
             let discountTotal=calc(true);
-            let discountPrice=calcDiscount();
 
             //注文小計
             let order_Subtotal=calc(false);
@@ -250,10 +249,11 @@
             
             //支払額
             let total=orderSubtotal-discountPrice;
+            
             document.getElementById('discount_Total').textContent = discountTotal.toLocaleString() + '円';
-            document.getElementById('orderSubtotal').textContent=orderSubtotal+'円';
-            document.getElementById('discount').'円です';
-            document.getElementById('total').innerHTML=tootal+'円'
+            document.getElementById('order_Subtotal').textContent=orderSubtotal+'円';
+            document.getElementById('discount').textContent=discountPrice+'円';
+            document.getElementById('total').innerHTML=total+'円'
         }
         show();
 
