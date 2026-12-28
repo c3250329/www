@@ -114,7 +114,7 @@
         margin-bottom: 0;
     }
 </style>
-    </style>
+    
 </head>
 <body>
     <h1>しろくま喫茶の注文・お会計</h1>
@@ -186,7 +186,7 @@
         //注文を追加
         function add(){
             let i=0;
-            document.getElementById('menu').selectedIndex;
+            i=document.getElementById('menu').selectedIndex;
             let num = document.getElementById('quantity').value;
             if(check(num)==false){
                 document.getElementById('orderMessage').innerHTML='数量は1～99の整数で入力してください';
@@ -194,7 +194,7 @@
             }
             //注文数量を増やす
             counts[i] += Number(num);
-            document.getElementById('orderMessage').textContent=name[i]+'を'+num+'個追加しました';
+            document.getElementById('orderMessage').textContent=names[i]+'を'+num+'個追加しました';
             //画面の更新
             show();
         }
@@ -209,11 +209,11 @@
             return sum;
         }
         //値引額の計算
-        function cansel(i){
-            if(calc(ture)>=1500){
+        function calcDiscount(i){
+            if(calc(true)>=1500){
                 return 200;
             }
-            return o;
+            return 0;
         }
         //商品の取り消し テーブルの中で
         function cancel(i){
@@ -229,25 +229,29 @@
                 if(counts[i]>0){
                     let subtotal=price[i]*counts[i];
                     text +='<tr>';
-                    text +='<td>'+name[i]+'</td>';//商品名
-                    text +='<td>'+price[i]+'円'+'<td>';//単価
-                    text +='<td>'+counts[i]+'円'+'<td>';//数量
-                    text +='<td>'+subtotal+'円'+'<td>';//小計
-                    text +='<td><button onclick='cancel('+i+')'>1個取り消す'+'</button><td>';//操作
-                    text +='</tr>';
+                    text +='<td>'+names[i]+'</td>';//商品名
+                    text +='<td>'+price[i]+'円'+'</td>';//単価
+                    text +='<td>'+counts[i]+'</td>';//数量
+                    text +='<td>'+subtotal+'円'+'</td>';//小計
+                    text +='<td><button onclick="cancel('+i+')">1個取り消す</button></td>';//操作
+                    text +='</tr>'
                 }
             }
             //お会計表示
             document.querySelector('.order_List').innerHTML=text;
             //割引対象
-            let discountTotal=calc(ture);
+            let discountTotal=calc(true);
+            let discountPrice=calcDiscount();
+
             //注文小計
             let order_Subtotal=calc(false);
             //値引
             let discountPrice=calc(false);
+            
             //支払額
+            let total=orderSubtotal-discountPrice;
             document.getElementById('discount_Total').textContent = discountTotal.toLocaleString() + '円';
-            document.getElementById('order_Subtotal').textContent=orderSubtotal+'円';
+            document.getElementById('orderSubtotal').textContent=orderSubtotal+'円';
             document.getElementById('discount').'円です';
             document.getElementById('total').innerHTML=tootal+'円'
         }
