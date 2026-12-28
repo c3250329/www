@@ -5,9 +5,115 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>しろくま喫茶</title>
     <style>
-        body{
-            background-color:#f5f0e4;
-        }
+    body {
+        background-color: #faf6ef;
+        color: #202c38;
+        font-family: Arial, sans-serif;
+        max-width: 735px;
+        margin: 40px auto;
+        padding: 0 15px;
+    }
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    h3 {
+        font-size: 22px;
+        margin-top: 0;
+    }
+
+    /* 各ボックス */
+    .order_Box, .list_Box, .pay_Box {
+        background-color: white;
+        border: 1px solid #e5d7c4;
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 20px;
+    }
+
+    /* 注文する */
+    .order_Box label {
+        margin-right: 10px;
+    }
+
+    select {
+        width: 350px;
+        padding: 10px;
+        border: 1px solid #8794a2;
+        border-radius: 5px;
+    }
+
+    input {
+        width: 60px;
+        padding: 10px;
+        border: 1px solid #8794a2;
+        border-radius: 5px;
+    }
+
+    button {
+        padding: 10px;
+        border: 1px solid #8794a2;
+        border-radius: 5px;
+        background-color: white;
+        cursor: pointer;
+    }
+
+    .add {
+        background-color: #204e56;
+        color: white;
+        border: none;
+    }
+
+    .order-message {
+        margin-bottom: 0;
+    }
+
+    /* 注文一覧 */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #eadfce;
+    }
+
+    th {
+        background-color: #faf6ef;
+    }
+
+    /* お会計 */
+    .money {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    .money p {
+        margin: 10px 0;
+    }
+
+    .money span {
+        text-align: right;
+    }
+
+    .money_Total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #cbb79c;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .money_Total p {
+        margin-bottom: 0;
+    }
+</style>
     </style>
 </head>
 <body>
@@ -86,7 +192,66 @@
                 document.getElementById('orderMessage').innerHTML='数量は1～99の整数で入力してください';
                 return;
             }
+            //注文数量を増やす
+            counts[i] += Number(num);
+            document.getElementById('orderMessage').textContent=name[i]+'を'+num+'個追加しました';
+            //画面の更新
+            show();
         }
+        //合計金額の計算
+        function calc(onlyDiscount){;
+            let sum=0;
+            for(let i=0;i<names.length;i++){
+              if(onlyDiscount==false|| discount[i]==true){
+                sum += price[i]*counts[i];
+              }
+            }
+            return sum;
+        }
+        //値引額の計算
+        function cansel(i){
+            if(calc(ture)>=1500){
+                return 200;
+            }
+            return o;
+        }
+        //商品の取り消し テーブルの中で
+        function cancel(i){
+            if(counts[i]>0){
+                counts[i]--;
+            }
+            show();
+        }
+        //注文の一覧と金額の表示
+        function show(){
+            let text='';
+            for(let i=0;i<names.length;i++){
+                if(counts[i]>0){
+                    let subtotal=price[i]*counts[i];
+                    text +='<tr>';
+                    text +='<td>'+name[i]+'</td>';//商品名
+                    text +='<td>'+price[i]+'円'+'<td>';//単価
+                    text +='<td>'+counts[i]+'円'+'<td>';//数量
+                    text +='<td>'+subtotal+'円'+'<td>';//小計
+                    text +='<td><button onclick='cancel('+i+')'>1個取り消す'+'</button><td>';//操作
+                    text +='</tr>';
+                }
+            }
+            //お会計表示
+            document.querySelector('.order_List').innerHTML=text;
+            //割引対象
+            let discountTotal=calc(ture);
+            //注文小計
+            let order_Subtotal=calc(false);
+            //値引
+            let discountPrice=calc(false);
+            //支払額
+            document.getElementById('discount_Total').textContent = discountTotal.toLocaleString() + '円';
+            document.getElementById('order_Subtotal').textContent=orderSubtotal+'円';
+            document.getElementById('discount').'円です';
+            document.getElementById('total').innerHTML=tootal+'円'
+        }
+        show();
 
     </script>
 
