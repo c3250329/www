@@ -7,7 +7,7 @@
     <style>
     body {
         background-color: #faf6ef;
-        color: #202c38;
+        color: black;
         font-family: Arial, sans-serif;
         max-width: 735px;
         margin: 40px auto;
@@ -41,27 +41,27 @@
     select {
         width: 350px;
         padding: 10px;
-        border: 1px solid #8794a2;
+        border: 1px solid grey;
         border-radius: 5px;
     }
 
     input {
         width: 60px;
         padding: 10px;
-        border: 1px solid #8794a2;
+        border: 1px solid grey;
         border-radius: 5px;
     }
 
     button {
         padding: 10px;
-        border: 1px solid #8794a2;
+        border: 1px solid grey;
         border-radius: 5px;
         background-color: white;
         cursor: pointer;
     }
 
     .add {
-        background-color: #204e56;
+        background-color: #777e41;
         color: white;
         border: none;
     }
@@ -217,7 +217,7 @@
         }
         //商品の取り消し テーブルの中で
         function cancel(i){
-            if(counts[i]>0){
+            if(counts[i]>0){ //注文が一個以上あれば処理する
                 counts[i]--;
             }
             show();
@@ -245,17 +245,16 @@
             //注文小計
             let order_Subtotal=calc(false);
             //値引
-            let discountPrice=calc(false);
+            let discountPrice=calcDiscount(false);
             
             //支払額
-            let total=orderSubtotal-discountPrice;
+            let total=orderSubtotal-discountPrice; //注文小計－値引額でトータルの合計を出す
             
-            document.getElementById('discount_Total').textContent = discountTotal.toLocaleString() + '円';
+            document.getElementById('discount_Total').textContent = discountTotal+ '円';
             document.getElementById('order_Subtotal').textContent=orderSubtotal+'円';
             document.getElementById('discount').textContent=discountPrice+'円';
             document.getElementById('total').innerHTML=total+'円'
         }
-        show();
 
     </script>
 
