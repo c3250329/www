@@ -243,9 +243,9 @@
             let discountTotal=calc(true);
 
             //注文小計
-            let order_Subtotal=calc(false);
+            let orderSubtotal=calc(false);
             //値引
-            let discountPrice=calcDiscount(false);
+            let discountPrice=calcDiscount();
             
             //支払額
             let total=orderSubtotal-discountPrice; //注文小計－値引額でトータルの合計を出す
